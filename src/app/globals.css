@@ -1,26 +1,294 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  /* Slack-inspired palette */
+  --color-slack-bg: #1a1d21;
+  --color-slack-sidebar: #19171d;
+  --color-slack-sidebar-hover: #27242c;
+  --color-slack-sidebar-active: #1164a3;
+  --color-slack-accent: #1264a3;
+  --color-slack-accent-hover: #0b4f8a;
+  --color-slack-green: #007a5a;
+  --color-slack-green-hover: #005e45;
+  --color-slack-yellow: #e8912d;
+  --color-slack-red: #e01e5a;
+  --color-slack-text: #d1d2d3;
+  --color-slack-text-dim: #ababad;
+  --color-slack-text-bright: #ffffff;
+  --color-slack-border: #35373b;
+  --color-slack-channel: #b9babc;
+
+  --color-main-bg: #ffffff;
+  --color-main-hover: #f8f8f8;
+  --color-main-border: #e8e8e8;
+  --color-main-text: #1d1c1d;
+  --color-main-text-dim: #616061;
+  --color-main-text-light: #868686;
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* Animation tokens */
+  --animate-fade-in: fade-in 0.4s ease-out forwards;
+  --animate-fade-in-up: fade-in-up 0.4s ease-out forwards;
+  --animate-slide-in-left: slide-in-left 0.3s ease-out forwards;
+  --animate-slide-in-right: slide-in-right 0.3s ease-out forwards;
+  --animate-scale-in: scale-in 0.3s ease-out forwards;
+  --animate-bounce-subtle: bounce-subtle 1s ease-in-out infinite;
+  --animate-urgency-pulse: urgency-pulse 2s ease-in-out infinite;
+  --animate-mascot-bounce: mascot-bounce 2s ease-in-out infinite;
+  --animate-mascot-nod: mascot-nod 3s ease-in-out infinite;
+  --animate-mascot-shake: mascot-shake 0.5s ease-in-out infinite;
+  --animate-twinkle: twinkle 1.5s ease-in-out infinite;
+  --animate-twinkle-delay: twinkle 1.5s ease-in-out 0.5s infinite;
+  --animate-drip: drip 1.5s ease-in-out infinite;
+  --animate-drip-delay: drip 1.5s ease-in-out 0.7s infinite;
+  --animate-float: float 3s ease-in-out infinite;
+  --animate-wiggle: wiggle 0.3s ease-in-out;
+  --animate-pop: pop 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+  --animate-count-up: count-up 0.6s ease-out forwards;
+  --animate-ball-throw: ball-throw 0.6s ease-out forwards;
+  --animate-ball-receive: ball-receive 0.5s ease-out forwards;
+  --animate-ball-bounce: ball-bounce 0.8s ease-in-out;
+  --animate-spin-slow: spin-slow 3s linear infinite;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ===== Keyframes ===== */
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-in-left {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes bounce-subtle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+@keyframes urgency-pulse {
+  0%, 100% { background-color: rgb(254 242 242); }
+  50% { background-color: rgb(254 226 226); }
+}
+
+@keyframes mascot-bounce {
+  0%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-6px); }
+  50% { transform: translateY(-3px); }
+  70% { transform: translateY(-6px); }
+}
+
+@keyframes mascot-nod {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(3deg); }
+  75% { transform: rotate(-3deg); }
+}
+
+@keyframes mascot-shake {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  20% { transform: translateX(-2px) rotate(-2deg); }
+  40% { transform: translateX(2px) rotate(2deg); }
+  60% { transform: translateX(-1px) rotate(-1deg); }
+  80% { transform: translateX(1px) rotate(1deg); }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.3; transform: scale(0.5); }
+}
+
+@keyframes drip {
+  0% { opacity: 1; transform: translateY(0); }
+  80% { opacity: 0.3; transform: translateY(6px); }
+  100% { opacity: 0; transform: translateY(8px); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-3deg); }
+  75% { transform: rotate(3deg); }
+}
+
+@keyframes pop {
+  0% { transform: scale(0.8); opacity: 0; }
+  70% { transform: scale(1.05); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes count-up {
+  from { transform: translateY(10px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* CatchBall themed animations */
+@keyframes ball-throw {
+  0% { transform: translateX(0) translateY(0) rotate(0deg); opacity: 1; }
+  50% { transform: translateX(60px) translateY(-30px) rotate(180deg); opacity: 0.8; }
+  100% { transform: translateX(120px) translateY(0) rotate(360deg); opacity: 0; }
+}
+
+@keyframes ball-receive {
+  0% { transform: translateX(-80px) translateY(-20px) scale(0.3); opacity: 0; }
+  60% { transform: translateX(5px) translateY(0) scale(1.1); opacity: 1; }
+  100% { transform: translateX(0) translateY(0) scale(1); opacity: 1; }
+}
+
+@keyframes ball-bounce {
+  0%, 100% { transform: translateY(0); }
+  25% { transform: translateY(-8px) rotate(90deg); }
+  50% { transform: translateY(0) rotate(180deg); }
+  75% { transform: translateY(-4px) rotate(270deg); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(18, 100, 163, 0.4); }
+  70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(18, 100, 163, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(18, 100, 163, 0); }
+}
+
+@keyframes new-badge-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+/* ===== Base styles ===== */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #555 transparent;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-main-bg);
+  color: var(--color-main-text);
+  font-family: 'Lato', 'Noto Sans JP', Arial, Helvetica, sans-serif;
+  margin: 0;
+  overflow: hidden;
+  height: 100vh;
+}
+
+/* Custom scrollbar for webkit */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #ccc; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #aaa; }
+
+/* ===== Utility animation classes ===== */
+
+/* Stagger children animations */
+.stagger-children > * {
+  animation: fade-in-up 0.3s ease-out forwards;
+  opacity: 0;
+}
+.stagger-children > *:nth-child(1) { animation-delay: 0ms; }
+.stagger-children > *:nth-child(2) { animation-delay: 50ms; }
+.stagger-children > *:nth-child(3) { animation-delay: 100ms; }
+.stagger-children > *:nth-child(4) { animation-delay: 150ms; }
+.stagger-children > *:nth-child(5) { animation-delay: 200ms; }
+.stagger-children > *:nth-child(6) { animation-delay: 250ms; }
+.stagger-children > *:nth-child(7) { animation-delay: 300ms; }
+.stagger-children > *:nth-child(8) { animation-delay: 350ms; }
+.stagger-children > *:nth-child(9) { animation-delay: 400ms; }
+.stagger-children > *:nth-child(10) { animation-delay: 450ms; }
+.stagger-children > *:nth-child(n+11) { animation-delay: 500ms; }
+
+/* Interactive hover micro-animations */
+.hover-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.hover-glow {
+  transition: box-shadow 0.2s ease;
+}
+.hover-glow:hover {
+  box-shadow: 0 0 0 3px rgba(18, 100, 163, 0.15);
+}
+
+/* Tab pill transition helper */
+.pill-tab {
+  position: relative;
+  transition: all 0.2s ease;
+}
+.pill-tab::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: var(--color-slack-accent);
+  transition: all 0.2s ease;
+  transform: translateX(-50%);
+}
+.pill-tab:hover::after {
+  width: 60%;
+}
+
+/* Badge pop animation on count change */
+.badge-pop {
+  animation: pop 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* New! badge */
+.new-badge {
+  animation: new-badge-pulse 2s ease-in-out infinite;
+}
+
+/* Ball throw animation for handoff */
+.ball-throw-anim {
+  animation: ball-throw 0.6s ease-out forwards;
+}
+
+/* Ball receive animation */
+.ball-receive-anim {
+  animation: ball-receive 0.5s ease-out forwards;
+}
+
+/* Stale task warning pulse */
+.stale-warning {
+  animation: urgency-pulse 2s ease-in-out infinite;
+}
+
+/* Overload warning overlay */
+.overlay-backdrop {
+  animation: fade-in 0.2s ease-out;
+}
+
+/* Scrollable feed area */
+.feed-scroll {
+  max-height: 24rem;
+  overflow-y: auto;
 }
